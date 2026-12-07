@@ -37,7 +37,26 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract Android project
-        run: unzip -q downloads/screenshot-cleaner-android-source.zip -d android
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import zipfile
+
+          root = Path("android")
+          with zipfile.ZipFile("downloads/screenshot-cleaner-android-source.zip") as archive:
+              for item in archive.infolist():
+                  name = item.filename.replace("\\", "/")
+                  relative = PurePosixPath(name)
+                  if relative.is_absolute() or ".." in relative.parts:
+                      raise ValueError(f"Unsafe archive path: {item.filename}")
+
+                  target = root.joinpath(*relative.parts)
+                  if item.is_dir() or name.endswith("/"):
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(archive.read(item))
+          PY
 
       - name: Build debug APK
         run: gradle -p android assembleDebug
