@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163b35">
+    <meta name="description" content="Review and clean old screenshot files from a folder you choose.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <title>Screenshot Cleaner</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Screenshot Cleaner home">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span>Screenshot Cleaner</span>
+      </a>
+      <button id="install-button" class="button button-outline" hidden>Install app</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">PRIVATE BY DESIGN</p>
+        <h1>A tidier screenshot folder.</h1>
+        <p class="intro">Find old screenshots in a folder you choose. Files stay on your device; nothing is uploaded.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="clean-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FOLDER CLEANUP</p>
+            <h2 id="clean-title">Review before removing</h2>
+          </div>
+          <span class="pill">10-day default</span>
+        </div>
+        <p class="muted">This web app can only work while open and after you grant folder access. It cannot run daily in the background. For scheduled Android cleanup, build and install the native Android project from the download page.</p>
+
+        <label class="field-label" for="retention">Keep screenshots for</label>
+        <select id="retention">
+          <option value="1">1 day</option>
+          <option value="7">7 days</option>
+          <option value="10" selected>10 days</option>
+          <option value="30">30 days</option>
+          <option value="90">90 days</option>
+        </select>
+
+        <div class="actions">
+          <button id="choose-folder" class="button button-primary">Choose a folder</button>
+          <button id="scan-folder" class="button button-secondary" disabled>Scan folder</button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite">Choose a folder to begin.</p>
+        <ul id="results" class="results" aria-label="Screenshot files eligible for cleanup"></ul>
+
+        <button id="delete-files" class="button button-danger" disabled>Delete reviewed files</button>
+        <p class="footnote">Only image files with names containing “screenshot”, “screen shot”, or “snip” are considered. Your browser may ask you to confirm access or removal.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <span>Files are handled locally on your device.</span>
+      <span>Web cleanup is not a background service.</span>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
